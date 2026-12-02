@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>With You — A proactive recovery co-pilot from hospital to home</title>
-  <meta name="description" content="A voice-first companion for patients and care partners, from hospital admission through recovery, until you reach your own new normal." />
+  <meta name="description" content="With You turns your hospital’s care plan into today’s steps, then comes to you and helps you do them, in your language, one step at a time." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Karla:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="With You" />
   <meta property="og:title" content="With You — A proactive recovery co-pilot from hospital to home" />
-  <meta property="og:description" content="A voice-first companion for patients and care partners, from hospital admission through recovery, until you reach your own new normal." />
+  <meta property="og:description" content="With You turns your hospital’s care plan into today’s steps, then comes to you and helps you do them, in your language, one step at a time." />
   <meta property="og:url" content="https://yeshinin.github.io/with-you/" />
   <meta property="og:image" content="https://yeshinin.github.io/with-you/images/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -29,16 +29,6 @@
 </head>
 <body>
 
-  <!-- Static "melt" filter used by .melt text: warped, softened letter shapes -->
-  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-    <filter id="melt" x="-10%" y="-30%" width="120%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="1" seed="8" result="noise" />
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" result="warp" />
-      <feGaussianBlur in="warp" stdDeviation="0.6" result="soft" />
-      <feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 10 -2.5" />
-    </filter>
-  </svg>
-
   <!-- ============ NAV ============ -->
   <header class="nav">
     <a href="#top" class="brand">
@@ -46,10 +36,10 @@
       With You
     </a>
     <nav class="nav-links" id="site-menu" aria-label="Main">
-      <a href="#why">Why it matters</a>
+      <a href="#who">Who it’s for</a>
+      <a href="#imbalance">Why it breaks</a>
       <a href="#how">How it works</a>
-      <a href="why.html">Why I’m building this</a>
-      <a href="partners.html">For health systems</a>
+      <a href="#health-systems">For health systems</a>
     </nav>
     <div class="nav-actions">
       <a href="#contact" class="btn btn-dark btn-sm">Get in touch</a>
@@ -61,200 +51,125 @@
 
   <main id="top">
 
-    <!-- ============ HERO ============ -->
+    <!-- ============ 1. HERO ============ -->
     <section class="hero">
       <div class="orb orb-1" aria-hidden="true"></div>
       <div class="orb orb-2" aria-hidden="true"></div>
       <div class="hero-inner">
         <p class="eyebrow">For patients &amp; care partners</p>
         <h1>
-          Complex care at home is hard enough.
-          <span class="soft">Get guidance right when you need it. Meet the recovery co-pilot that carries the load with you.</span>
+          Recovery at home asks a lot.
+          <span class="soft">With You carries part of it.</span>
         </h1>
         <p class="lede">
-          Recovery can make even simple tasks hard. With You guides you through your care when you need it,
-          in your language, one step at a time. Voice and visual guides, backed by a community health worker
-          when you need hands-on teaching, help you build confidence in managing care at home.
+          With You turns your hospital’s care plan into today’s steps, then comes to you and helps you do them,
+          in your language, one step at a time. Nothing to open, learn or figure out.
         </p>
-        <p class="tagline">Guidance that asks less of you when you have less to give.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-dark">Get in touch</a>
           <a href="partners.html" class="hero-link">For health systems →</a>
         </div>
       </div>
+    </section>
 
-      <!-- What's different: floating billboard card that overlaps the bottom of the hero opening.
-           One example shows at a time and rotates on its own; the dots jump to one. -->
-      <div class="diff-card" id="different">
-        <p class="eyebrow">What’s different</p>
-        <h2>Most tools tell you. With You helps you do it.</h2>
-        <p class="diff-intro">Digital health tools assume you have the spare time and mental space to master a new system and know what to ask. Even for the sharpest person, that breaks down when you’re in pain, navigating the challenges of illness, caring for an aging parent, short on support, or facing a complex diagnosis for the first time. <strong>With You doesn’t wait for you to initiate—it carries that agency for you.</strong></p>
-        <ol class="billboard" aria-roledescription="carousel" aria-label="What most tools say, and what With You does">
-          <li class="bb-slide is-on">
-            <div class="bb-tool"><span class="bb-label">Most tools say</span><p><span class="bb-strike">“Your medicine is due.”</span></p></div>
-            <span class="bb-arrow" aria-hidden="true">→</span>
-            <div class="bb-ours"><span class="bb-label">With You</span><p>Helps you take the next step, even when you have little attention or energy left.</p></div>
-          </li>
-          <li class="bb-slide" aria-hidden="true">
-            <div class="bb-tool"><span class="bb-label">Most tools say</span><p><span class="bb-strike">“Here are the instructions.”</span></p></div>
-            <span class="bb-arrow" aria-hidden="true">→</span>
-            <div class="bb-ours"><span class="bb-label">With You</span><p>Walks you through each task, so you don’t have to search or interpret a booklet.</p></div>
-          </li>
-          <li class="bb-slide" aria-hidden="true">
-            <div class="bb-tool"><span class="bb-label">Most tools say</span><p><span class="bb-strike">“Log your symptoms.”</span></p></div>
-            <span class="bb-arrow" aria-hidden="true">→</span>
-            <div class="bb-ours"><span class="bb-label">With You</span><p>Just tell it how you feel. It keeps the record.</p></div>
-          </li>
-          <li class="bb-slide" aria-hidden="true">
-            <div class="bb-tool"><span class="bb-label">Most tools say</span><p><span class="bb-strike">“Unsure what to even ask when there’s so much.”</span></p></div>
-            <span class="bb-arrow" aria-hidden="true">→</span>
-            <div class="bb-ours"><span class="bb-label">With You</span><p>Turns what you’ve told it into the questions and concerns to raise, so nothing depends on your memory.</p></div>
-          </li>
-          <li class="bb-slide" aria-hidden="true">
-            <div class="bb-tool"><span class="bb-label">Most tools say</span><p><span class="bb-strike">“Let us know if you need help.”</span></p></div>
-            <span class="bb-arrow" aria-hidden="true">→</span>
-            <div class="bb-ours"><span class="bb-label">With You</span><p>Proactively checks what might get in the way, like a ride, a refill, or the cost, and brings it to the right person before care is missed.</p></div>
-          </li>
-          <li class="bb-slide" aria-hidden="true">
-            <div class="bb-tool"><span class="bb-label">Most tools say</span><p><span class="bb-strike">“A preset message/check-in.”</span></p></div>
-            <span class="bb-arrow" aria-hidden="true">→</span>
-            <div class="bb-ours"><span class="bb-label">With You</span><p>A timely check-in that gets more relevant as With You learns what may get in your way.</p></div>
-          </li>
-          <li class="bb-slide" aria-hidden="true">
-            <div class="bb-tool"><span class="bb-label">Most tools say</span><p><span class="bb-strike">“Generic instructions for everyone.”</span></p></div>
-            <span class="bb-arrow" aria-hidden="true">→</span>
-            <div class="bb-ours"><span class="bb-label">With You</span><p>Guidance in the way you learn best: voice, visuals, or hands-on teaching from a community health worker.</p></div>
-          </li>
-        </ol>
-        <div class="bb-dots">
-          <button type="button" class="bb-dot is-on" aria-label="Show example 1 of 7" aria-current="true"><span></span></button>
-          <button type="button" class="bb-dot" aria-label="Show example 2 of 7"><span></span></button>
-          <button type="button" class="bb-dot" aria-label="Show example 3 of 7"><span></span></button>
-          <button type="button" class="bb-dot" aria-label="Show example 4 of 7"><span></span></button>
-          <button type="button" class="bb-dot" aria-label="Show example 5 of 7"><span></span></button>
-          <button type="button" class="bb-dot" aria-label="Show example 6 of 7"><span></span></button>
-          <button type="button" class="bb-dot" aria-label="Show example 7 of 7"><span></span></button>
+    <!-- ============ 2. WHO IT'S FOR ============ -->
+    <section class="who container" id="who">
+      <div class="who-grid">
+        <div>
+          <p class="eyebrow">Who it’s for</p>
+          <h2>Built for households carrying the most</h2>
+          <p class="section-lede">With You is for households where recovery is heavy and support is thin, especially when several of these come together:</p>
+          <ul class="who-list">
+            <li>English isn’t the first language at home</li>
+            <li>Medical language and instructions are new</li>
+            <li>Technology isn’t second nature</li>
+            <li>Recovering later in life, or managing hearing, vision or memory changes</li>
+            <li>A care partner who works, juggles other responsibilities, or isn’t always home</li>
+            <li>Rides, costs or getting to the pharmacy are hard</li>
+            <li>Facing a serious diagnosis or procedure for the first time</li>
+          </ul>
+          <p class="who-close">None of this is about what people can do. It’s about how much recovery asks, and how little help usually comes with it.</p>
         </div>
-        <p class="diff-close">Rooted in lived caregiving experience. Shaped by hundreds of patient and care partner stories.</p>
-      </div>
-
-      <!-- Octopus diagram: hover the With You hub and six kinds of support grow out as arms;
-           the focused arm pops up a bubble with its detail -->
-      <div class="octo-lead reveal">
-        <p class="octo-lead-main">If you can answer a phone, you can use With You.</p>
-        <p class="octo-lead-sub">Technology designed to reduce disparity in support: across language, health literacy, everyday circumstances, and comfort with technology.</p>
-      </div>
-      <div class="octo reveal" aria-label="What With You does">
-        <svg class="octo-arms" viewBox="0 0 1000 540" aria-hidden="true">
-          <defs>
-            <linearGradient id="arm-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
-              <stop offset="0" style="stop-color: var(--c2)" />
-              <stop offset="0.5" style="stop-color: var(--c1)" />
-              <stop offset="1" style="stop-color: var(--c3)" />
-            </linearGradient>
-          </defs>
-          <path data-arm="1" style="--d:0.00s" pathLength="1" d="M500 270 C364 243, 364 45.5, 228 67.5" />
-          <circle data-arm="1" cx="228" cy="67.5" r="5" />
-          <path data-arm="2" style="--d:0.05s" pathLength="1" d="M500 270 C364 243, 364 180.5, 228 202.5" />
-          <circle data-arm="2" cx="228" cy="202.5" r="5" />
-          <path data-arm="3" style="--d:0.10s" pathLength="1" d="M500 270 C364 297, 364 359.5, 228 337.5" />
-          <circle data-arm="3" cx="228" cy="337.5" r="5" />
-          <path data-arm="4" style="--d:0.15s" pathLength="1" d="M500 270 C364 297, 364 494.5, 228 472.5" />
-          <circle data-arm="4" cx="228" cy="472.5" r="5" />
-          <path data-arm="5" style="--d:0.20s" pathLength="1" d="M500 270 C636 243, 636 45.5, 772 67.5" />
-          <circle data-arm="5" cx="772" cy="67.5" r="5" />
-          <path data-arm="6" style="--d:0.25s" pathLength="1" d="M500 270 C636 243, 636 180.5, 772 202.5" />
-          <circle data-arm="6" cx="772" cy="202.5" r="5" />
-          <path data-arm="7" style="--d:0.30s" pathLength="1" d="M500 270 C636 297, 636 359.5, 772 337.5" />
-          <circle data-arm="7" cx="772" cy="337.5" r="5" />
-          <path data-arm="8" style="--d:0.35s" pathLength="1" d="M500 270 C636 297, 636 494.5, 772 472.5" />
-          <circle data-arm="8" cx="772" cy="472.5" r="5" />
-        </svg>
-
-        <div class="hub" tabindex="0" role="button" aria-expanded="false" aria-label="With You: tap to see how it works">
-          <div class="hub-default">
-            <div class="hub-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <strong class="serif-gradient">With You</strong>
-            <span>It calls. You talk. It follows through.</span>
-            <small class="hub-hint">Tap or hover to see how</small>
-          </div>
+        <div class="who-photo">
+          <img src="https://images.unsplash.com/photo-1702648156180-25d8be9c9527?w=900&q=70&auto=format&fit=crop" alt="A care partner and an older man looking at a photo album together" loading="lazy" />
         </div>
-
-        <ul class="arms">
-          <li class="arm arm-l" data-arm="1" style="--d:0.00s;top:12.5%;right:78.2%">
-            <button type="button" class="arm-label" aria-expanded="false" aria-controls="arm-1-detail">Rings when it’s time</button>
-            <div class="arm-subs" id="arm-1-detail">
-              <p class="arm-how">Like a phone call. Answer and it starts talking. If no one picks up, it tries again, then calls your care partner.</p>
-              <p class="arm-example">“Good morning, Mr. Lee. It’s time for your 8 o’clock medicines.”</p>
-            </div>
-          </li>
-          <li class="arm arm-l" data-arm="2" style="--d:0.05s;top:37.5%;right:78.2%">
-            <button type="button" class="arm-label" aria-expanded="false" aria-controls="arm-2-detail">Talks you through it, one step at a time</button>
-            <div class="arm-subs" id="arm-2-detail">
-              <p class="arm-how">Slowly, in your language. It waits until you say “done” and repeats as often as you need.</p>
-              <p class="arm-example">“First, the small white pill. Tell me when you’ve taken it.”</p>
-            </div>
-          </li>
-          <li class="arm arm-up arm-l" data-arm="3" style="--d:0.10s;top:62.5%;right:78.2%">
-            <button type="button" class="arm-label" aria-expanded="false" aria-controls="arm-3-detail">Shows you when words aren’t enough</button>
-            <div class="arm-subs" id="arm-3-detail">
-              <p class="arm-how">A photo of your actual pill, or a short video of the dressing change, big and clear on your screen.</p>
-              <p class="arm-example">“Look at your phone. This is the one.”</p>
-            </div>
-          </li>
-          <li class="arm arm-up arm-l" data-arm="4" style="--d:0.15s;top:87.5%;right:78.2%">
-            <button type="button" class="arm-label" aria-expanded="false" aria-controls="arm-4-detail">Explains what happened, and what to ask</button>
-            <div class="arm-subs" id="arm-4-detail">
-              <p class="arm-how">Your hospital stay and your care plan, in plain words and your language. Before each visit, what you’ve told it becomes a short summary and your questions. Afterwards, it goes over what changed.</p>
-              <p class="arm-example">“For Thursday’s visit, you wanted to ask about the swelling in your feet. I’ll have it ready.”</p>
-            </div>
-          </li>
-          <li class="arm arm-r" data-arm="5" style="--d:0.20s;top:12.5%;left:78.2%">
-            <button type="button" class="arm-label" aria-expanded="false" aria-controls="arm-5-detail">Already knows your plan and your household</button>
-            <div class="arm-subs" id="arm-5-detail">
-              <p class="arm-how">Your care team’s plan comes straight from the hospital, so nobody types it in. It learns who helps with what and when you’re free.</p>
-              <p class="arm-example">“Your daughter gives the evening dose, so I’ll call her at 7.”</p>
-            </div>
-          </li>
-          <li class="arm arm-r" data-arm="6" style="--d:0.25s;top:37.5%;left:78.2%">
-            <button type="button" class="arm-label" aria-expanded="false" aria-controls="arm-6-detail">Logging made easy: just answer when it asks</button>
-            <div class="arm-subs" id="arm-6-detail">
-              <p class="arm-how">Tell it your weight, blood pressure, temperature or how the wound looks, or show it with a photo. It writes everything down, notices changes, and tells your care team when something reaches the limit they set. It never guesses what it means.</p>
-              <p class="arm-example" data-examples="[&quot;“Your weight is up 3 pounds since yesterday. Your care team wants to know when that happens, so I’ve let your nurse know.”&quot;, &quot;“Morning, Mr. Lee. What does the scale say today?”\n“162.”\n“Got it. That’s up 3 pounds since yesterday, so I’ve let your nurse know, as your care team asked.”&quot;]">“Your weight is up 3 pounds since yesterday. Your care team wants to know when that happens, so I’ve let your nurse know.”</p>
-            </div>
-          </li>
-          <li class="arm arm-up arm-r" data-arm="7" style="--d:0.30s;top:62.5%;left:78.2%">
-            <button type="button" class="arm-label" aria-expanded="false" aria-controls="arm-7-detail">Spots what might get in the way, and gets the right person</button>
-            <div class="arm-subs" id="arm-7-detail">
-              <p class="arm-how">A ride, a refill, the cost, a question for your doctor. Rides and costs go to a community health worker. Anything medical goes to your care team, and it never guesses. It checks back until the problem is solved.</p>
-              <p class="arm-example">“Your appointment is Thursday. Do you have a ride?”</p>
-            </div>
-          </li>
-          <li class="arm arm-up arm-r" data-arm="8" style="--d:0.35s;top:87.5%;left:78.2%">
-            <button type="button" class="arm-label" aria-expanded="false" aria-controls="arm-8-detail">More help when you need it. Less when you don’t.</button>
-            <div class="arm-subs" id="arm-8-detail">
-              <p class="arm-how">As you get the hang of things, it steps back. If you need it every day, it’s there every day. It skips what it already knows and asks earlier about what’s gotten in the way before.</p>
-              <p class="arm-example" data-examples="[&quot;“Last time the ride fell through, so Maya is booking Thursday’s for you. Is that okay?”&quot;, &quot;“You’ve got the morning pills down, so I’ll just check in. Say ‘walk me through it’ anytime.”&quot;]">“Last time the ride fell through, so Maya is booking Thursday’s for you. Is that okay?”</p>
-            </div>
-          </li>
-        </ul>
       </div>
     </section>
 
-    <!-- ============ BELIEF ============ -->
-    <section class="belief">
-      <p>
-        You deserve guidance that meets you where you are, with room for your questions,
-        patience for what feels unfamiliar, and the things that matter to you.
-      </p>
-    </section>
-
-    <!-- ============ STATS ============ -->
-    <section class="stats" id="why">
+    <!-- ============ 3. THE IMBALANCE ============ -->
+    <section class="stats imbalance" id="imbalance">
       <div class="container">
-        <p class="eyebrow reveal">Care continues at home</p>
-        <h2 class="reveal">Behind the care plan is someone learning how to make it work on their own.</h2>
+        <p class="eyebrow">Why care breaks down</p>
+        <h2>Recovery is a balance, and it often tips the wrong way</h2>
 
+        <!-- Two balance scales. Panel 2 starts tipped and settles level when it scrolls into view
+             (it is simply level without JS or with reduced motion). -->
+        <figure class="balance-figure">
+          <div class="balance-pair">
+            <div class="balance reveal">
+              <p class="balance-title">After discharge</p>
+              <div class="scale scale-tipped" role="img" aria-label="Balance scale after discharge. The left pan, what recovery asks, holds the burden of treatment (medications, appointments, monitoring, warning signs), the burden of illness (pain, fatigue, symptoms) and everyday life (work, family, costs). It is heavy and tipped down. The right pan, what a household has, holds time, energy, attention, support, resources and familiarity with medical care. It is lighter and tipped up.">
+                <svg class="scale-stand" viewBox="0 0 80 100" preserveAspectRatio="none" aria-hidden="true"><rect x="38" y="0" width="4" height="96" /><rect x="0" y="95" width="80" height="5" rx="2.5" /></svg>
+                <span class="scale-beam" aria-hidden="true"></span>
+                <span class="scale-pivot" aria-hidden="true"></span>
+                <div class="pan pan-l" aria-hidden="true">
+                  <svg class="pan-hanger" viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M50 0 L1 24 M50 0 L99 24" /></svg>
+                  <div class="pan-load">
+                    <p class="load load-treat"><strong>Burden of treatment</strong>medications · appointments · monitoring · warning signs</p>
+                    <p class="load load-ill"><strong>Burden of illness</strong>pain · fatigue · symptoms</p>
+                    <p class="load load-life"><strong>Everyday life</strong>work · family · costs</p>
+                  </div>
+                  <p class="pan-label">What recovery asks</p>
+                </div>
+                <div class="pan pan-r" aria-hidden="true">
+                  <svg class="pan-hanger" viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M50 0 L1 24 M50 0 L99 24" /></svg>
+                  <div class="pan-load pan-load-has">
+                    <span class="has">time</span><span class="has">energy</span><span class="has">attention</span><span class="has">support</span><span class="has">resources</span><span class="has">familiarity with medical care</span>
+                  </div>
+                  <p class="pan-label">What a household has</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="balance balance-with reveal">
+              <p class="balance-title">With You</p>
+              <div class="lift" aria-hidden="true">
+                <p class="lift-label">With You takes on:</p>
+                <p class="lift-items"><span>remembering</span><span>starting</span><span>guiding</span><span>following up</span></p>
+                <span class="lift-arrow">↑</span>
+              </div>
+              <div class="scale scale-level" role="img" aria-label="The same scale with With You. Remembering, starting, guiding and following up are lifted off the left pan into a tray labeled With You takes on. The scale is now level.">
+                <svg class="scale-stand" viewBox="0 0 80 100" preserveAspectRatio="none" aria-hidden="true"><rect x="38" y="0" width="4" height="96" /><rect x="0" y="95" width="80" height="5" rx="2.5" /></svg>
+                <span class="scale-beam" aria-hidden="true"></span>
+                <span class="scale-pivot" aria-hidden="true"></span>
+                <div class="pan pan-l" aria-hidden="true">
+                  <svg class="pan-hanger" viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M50 0 L1 24 M50 0 L99 24" /></svg>
+                  <div class="pan-load">
+                    <p class="load load-treat load-lighter"><strong>Burden of treatment</strong></p>
+                    <p class="load load-ill"><strong>Burden of illness</strong>pain · fatigue · symptoms</p>
+                    <p class="load load-life"><strong>Everyday life</strong>work · family · costs</p>
+                  </div>
+                  <p class="pan-label">What recovery asks</p>
+                </div>
+                <div class="pan pan-r" aria-hidden="true">
+                  <svg class="pan-hanger" viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M50 0 L1 24 M50 0 L99 24" /></svg>
+                  <div class="pan-load pan-load-has">
+                    <span class="has">time</span><span class="has">energy</span><span class="has">attention</span><span class="has">support</span><span class="has">resources</span><span class="has">familiarity with medical care</span>
+                  </div>
+                  <p class="pan-label">What a household has</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="balance-caption">When what recovery asks outweighs what a household has, care quietly breaks down. With You takes part of the load.</figcaption>
+        </figure>
+
+        <p class="ccm-line">This is the <strong>Cumulative Complexity Model</strong>: outcomes worsen when the workload of treatment and illness exceeds a person’s capacity to carry it, and the factors behind that imbalance compound one another.<sup>3</sup></p>
+        <p class="cite">Shippee ND, Shah ND, May CR, Mair FS, Montori VM. Cumulative complexity: a functional, patient-centered model of patient complexity can improve research and practice. <em>J Clin Epidemiol.</em> 2012.</p>
+
+        <!-- TODO: "A typical discharge plan hands a family X tasks and Y decisions in the first 14 days" (add once sourced; do not estimate) -->
+
+        <p class="eyebrow stats-eyebrow">The evidence</p>
         <ol class="stat-list">
           <li class="stat reveal">
             <span class="stat-num">1 in 4</span>
@@ -276,88 +191,111 @@
       </div>
     </section>
 
-    <!-- ============ HOW IT WORKS ============ -->
-    <section class="how" id="how">
-      <div class="container">
-        <p class="eyebrow">How it works</p>
-        <h2>Six ways <em class="melt">With You</em> stays with you.</h2>
-
-        <div class="modes" aria-label="Ways to receive guidance">
-          <span>Read it</span><span>See it</span><span>Hear it</span><span>In your language</span>
-        </div>
-        <div class="carousel-nav">
-          <button class="arrow" type="button" data-dir="-1" aria-label="Previous">←</button>
-          <button class="arrow" type="button" data-dir="1" aria-label="Next">→</button>
-        </div>
-      </div>
-
-      <div class="carousel" tabindex="0" aria-label="Six ways With You helps">
-          <article class="slide">
-            <img src="https://images.unsplash.com/photo-1584516150909-c43483ee7932?w=900&q=70&auto=format&fit=crop" alt="A doctor talking with a patient in a hospital bed" loading="lazy" />
-            <div class="slide-text">
-              <span class="num">01 · Understand</span>
-              <h3>Your care, in words you understand.</h3>
-              <p>Plain language, at your pace, with the warning signs that matter for you.</p>
-            </div>
-          </article>
-          <article class="slide">
-            <img src="https://images.unsplash.com/photo-1563213126-a4273aed2016?w=900&q=70&auto=format&fit=crop" alt="A hand taking medicine from a weekly pill organizer" loading="lazy" />
-            <div class="slide-text">
-              <span class="num">02 · Care at home</span>
-              <h3>Talked through every task.</h3>
-              <p>Voice prompts and visual aids, day by day. When a problem needs a person, a trained community health worker steps in.</p>
-            </div>
-          </article>
-          <article class="slide">
-            <img src="https://images.unsplash.com/photo-1537221587612-efffee04144b?w=900&q=70&auto=format&fit=crop" alt="Two people walking on a tree-lined path at sunrise" loading="lazy" />
-            <div class="slide-text">
-              <span class="num">03 · Prepare</span>
-              <h3>Know what’s ahead.</h3>
-              <p>What to expect week by week, from everyday routines to bigger milestones, reviewed by clinicians.</p>
-            </div>
-          </article>
-          <article class="slide">
-            <img src="https://images.unsplash.com/photo-1756312177615-e153c9db507d?w=900&q=70&auto=format&fit=crop" alt="A woman talking on her phone at her kitchen table" loading="lazy" />
-            <div class="slide-text">
-              <span class="num">04 · Learn &amp; anticipate</span>
-              <h3>Learning from recovery. Getting better at supporting yours.</h3>
-              <p>Designed to learn where people get stuck and what helps: check-ins become more relevant, barriers are anticipated earlier, and support fits your circumstances.</p>
-            </div>
-          </article>
-          <article class="slide">
-            <img src="https://images.unsplash.com/photo-1571346769850-ffb6d6e55680?w=900&q=70&auto=format&fit=crop" alt="A woman with a mug of tea reading papers at her table" loading="lazy" />
-            <div class="slide-text">
-              <span class="num">05 · Visits</span>
-              <h3>Ready for every visit.</h3>
-              <p>Your voice notes become a clear summary and the questions to ask.</p>
-            </div>
-          </article>
-          <article class="slide">
-            <img src="https://images.unsplash.com/photo-1702648156180-25d8be9c9527?w=900&q=70&auto=format&fit=crop" alt="A care partner and an older man looking at a photo album together" loading="lazy" />
-            <div class="slide-text">
-              <span class="num">06 · Connection</span>
-              <h3>Never on your own.</h3>
-              <p>Peers who’ve been through it, their journey at each milestone, for as long as you need.</p>
-            </div>
-          </article>
-      </div>
-
-      <div class="container">
-        <p class="trust">
-          Clinical guidance comes from your care team and is reviewed by qualified people.
-          Peer stories are always labelled as experience, not medical advice.
-        </p>
-      </div>
+    <!-- ============ 4. HOW IT WORKS ============ -->
+    <section class="steps-section container" id="how">
+      <p class="eyebrow">How it works</p>
+      <h2>Most tools tell you. With You helps you do it.</h2>
+      <ol class="steps">
+        <li class="step reveal">
+          <img src="https://images.unsplash.com/photo-1584516150909-c43483ee7932?w=900&q=70&auto=format&fit=crop" alt="A doctor talking with a patient in a hospital bed" loading="lazy" />
+          <div class="step-text">
+            <span class="step-num">Step 1</span>
+            <h3>Your plan, made doable.</h3>
+            <p>With You takes the care plan from your hospital and turns it into today’s steps, reviewed by clinicians.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <img src="https://images.unsplash.com/photo-1563213126-a4273aed2016?w=900&q=70&auto=format&fit=crop" alt="A hand taking medicine from a weekly pill organizer" loading="lazy" />
+          <div class="step-text">
+            <span class="step-num">Step 2</span>
+            <h3>It comes to you and does it with you.</h3>
+            <p>When something needs doing, With You lights up and walks you through it in your language, one step at a time, with pictures when words aren’t enough.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <img src="https://images.unsplash.com/photo-1756312177615-e153c9db507d?w=900&q=70&auto=format&fit=crop" alt="A woman talking on her phone at her kitchen table" loading="lazy" />
+          <div class="step-text">
+            <span class="step-num">Step 3</span>
+            <h3>It closes the loop.</h3>
+            <p>It checks how you’re doing, flags anything outside your care team’s limits, and connects rides, refills and cost problems to a community health worker until they’re solved.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
-    <!-- ============ CLOSING STATEMENT ============ -->
-    <section class="statement container reveal">
-      <p>
-        <span class="serif-gradient">There should never be a silent break in recovery.</span>
-      </p>
+    <!-- ============ 5. SHAPED BY YOUR WHOLE SITUATION ============ -->
+    <section class="situation container" id="situation">
+      <p class="eyebrow">Shaped by your whole situation</p>
+      <h2>Same procedure. Different support.</h2>
+      <p class="section-lede">Two people can leave the hospital with the same care plan and very different situations. With You looks at the whole picture, not just the procedure, and decides how much of the work to take on, task by task.</p>
+
+      <div class="sv-pair">
+        <div class="sv-card sv-plan">
+          <h3>What the plan asks</h3>
+          <ul>
+            <li>How often each task comes up</li>
+            <li>How many steps it takes</li>
+            <li>Whether it needs a judgment call</li>
+            <li>Whether it needs a trip</li>
+            <li>How serious a miss would be</li>
+          </ul>
+        </div>
+        <span class="sv-plus" aria-hidden="true">+</span>
+        <div class="sv-card sv-life">
+          <h3>What your situation looks like</h3>
+          <ul>
+            <li>Language at home</li>
+            <li>Familiarity with medical care</li>
+            <li>Comfort with technology</li>
+            <li>Hearing, vision and memory</li>
+            <li>Who’s home to help, and when</li>
+            <li>Rides and costs</li>
+            <li>How you’re doing today (pain, energy)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sv-sources">
+        <p class="sv-sources-k">Where this comes from</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5" /></svg>your hospital’s care plan and record</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 3.8 1.5 4.3 4" /></svg>your discharge team</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4V16h0A1.5 1.5 0 0 1 4 14.5z" /></svg>a short conversation when you start</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4M8 14l2.5 2.5L16 13" /></svg>how things go day to day</li>
+        </ul>
+      </div>
+
+      <h3 class="hh-title">One plan, two households</h3>
+      <dl class="hh-people">
+        <div><dt>Household A</dt><dd>Has a care partner at home, a car, and years of experience with this condition</dd></div>
+        <div><dt>Household B</dt><dd>Spanish at home, a daughter who works hourly shifts, no car, first serious diagnosis</dd></div>
+      </dl>
+      <table class="hh-table">
+        <thead>
+          <tr><th scope="col"><span class="sr-only">Task</span></th><th scope="col">Household A</th><th scope="col">Household B</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Daily medications</th>
+            <td data-label="Household A">A quick nudge, then steps back</td>
+            <td data-label="Household B">Guided in Spanish with photos of each pill, until it’s routine</td>
+          </tr>
+          <tr>
+            <th scope="row">Daily checks</th>
+            <td data-label="Household A">Logged; flagged only if out of range</td>
+            <td data-label="Household B">Reads numbers aloud with them; alerts her daughter if something’s off</td>
+          </tr>
+          <tr>
+            <th scope="row">Lab visits</th>
+            <td data-label="Household A">Nothing needed</td>
+            <td data-label="Household B">A community health worker arranges rides</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="sv-close">Support starts higher and steps back as you settle in. You can always see and correct what With You knows about your situation, and it’s only ever used to give more support, never less care.</p>
     </section>
 
-    <!-- ============ SAFE BY DESIGN ============ -->
+    <!-- ============ 6. SAFE BY DESIGN ============ -->
     <section class="safe container">
       <h2>Safe by design</h2>
       <ul class="safe-list">
@@ -368,7 +306,39 @@
       </ul>
     </section>
 
-    <!-- ============ CONTACT ============ -->
+    <!-- ============ 7. WHY I'M BUILDING THIS ============ -->
+    <section class="founder container" id="founder">
+      <p class="founder-lead">Rooted in lived caregiving experience. Shaped by hundreds of patient and care partner stories.</p>
+      <div class="founder-card">
+        <img class="avatar avatar-photo" src="images/yeshi.jpg" alt="Yeshi Dolma" width="120" height="120" />
+        <div>
+          <p class="eyebrow">Why I’m building this</p>
+          <div class="founder-story">
+            <p>I’m Yeshi Dolma, an applied machine learning scientist who spent nine years at Microsoft, and a family care partner.</p>
+            <p>For eight years I was my parent’s primary caregiver through HCC, a liver transplant and the complications that followed, and I saw how much families must figure out alone between appointments.</p>
+            <p>I’m building With You to bring help into the moment care needs to happen, so no household has to carry recovery by itself.</p>
+            <p class="founder-pull">There should never be a silent break in recovery.</p>
+          </div>
+          <p class="founder-name">Yeshi Dolma <span>· Founder</span></p>
+          <p class="founder-more"><a href="why.html">Read the full story →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. FOR HEALTH SYSTEMS ============ -->
+    <section class="hs container" id="health-systems">
+      <div class="hs-card">
+        <p class="eyebrow">For health systems</p>
+        <h2>See how a pilot would work</h2>
+        <p>With You is grounded in the Cumulative Complexity Model and treatment burden research. It’s designed to reduce the work recovery asks of households, shaped by each household’s situation, and measured by task completion, follow-up visits kept, and fewer preventable ER visits, with attention to closing the gap between households with more and less support.</p>
+        <div class="hero-actions">
+          <a href="partners.html#pilot-email" class="btn btn-dark">Explore a focused pilot</a>
+          <a href="partners.html" class="hero-link">For health systems →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. CONTACT ============ -->
     <section class="contact" id="contact">
       <div class="orb orb-3" aria-hidden="true"></div>
       <div class="container contact-inner">
@@ -400,6 +370,7 @@
         <ol>
           <li>AARP &amp; National Alliance for Caregiving, <em>Caregiving in the US 2025</em>.</li>
           <li>Forster AJ et al., “The incidence and severity of adverse events affecting patients after discharge from the hospital,” <em>Annals of Internal Medicine</em>, 2003.</li>
+          <li>Shippee ND, Shah ND, May CR, Mair FS, Montori VM, “Cumulative complexity: a functional, patient-centered model of patient complexity can improve research and practice,” <em>Journal of Clinical Epidemiology</em>, 2012. <a href="https://doi.org/10.1016/j.jclinepi.2012.05.005" target="_blank" rel="noopener">doi:10.1016/j.jclinepi.2012.05.005</a></li>
         </ol>
         <p class="credits">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by
           <a href="https://unsplash.com/@nci" target="_blank" rel="noopener">National Cancer Institute</a>,
