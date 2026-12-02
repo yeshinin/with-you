@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Karla:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261202g" />
   <script>document.documentElement.classList.add("js")</script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261202g" defer></script>
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#fffdf3" />
@@ -266,37 +266,63 @@
       </div>
 
       <h3 class="hh-title">One plan, two households</h3>
-      <dl class="hh-people">
-        <div><dt>Household A</dt><dd>Has a care partner at home, a car, and years of experience with this condition</dd></div>
-        <div><dt>Household B</dt><dd>Spanish at home, a care partner who works hourly shifts, no car, first serious diagnosis</dd></div>
-      </dl>
-      <table class="hh-table">
-        <thead>
-          <tr><th scope="col"><span class="sr-only">Task</span></th><th scope="col">Household A</th><th scope="col">Household B</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Daily medications</th>
-            <td data-label="Household A">A quick nudge, then steps back</td>
-            <td data-label="Household B">Guided in Spanish with photos of each pill, until it’s routine</td>
-          </tr>
-          <tr>
-            <th scope="row">Daily checks</th>
-            <td data-label="Household A">Logged; flagged only if out of range</td>
-            <td data-label="Household B">Reads numbers aloud with them; alerts their care partner if something’s off</td>
-          </tr>
-          <tr>
-            <th scope="row">Bile drain care</th>
-            <td data-label="Household A">Their care partner learned how before discharge, so a short check-in is enough</td>
-            <td data-label="Household B">Step-by-step visual guides that reflect their community and culture, and the care team is brought in for hands-on teaching when needed</td>
-          </tr>
-          <tr>
-            <th scope="row">Lab visits</th>
-            <td data-label="Household A">Nothing needed</td>
-            <td data-label="Household B">Proactively checks your ride and sends it to the right person to help with transportation</td>
-          </tr>
-        </tbody>
-      </table>
+      <!-- Household vectors: how With You sees each household (seven factors, same order for both),
+           and the support each gets, tagged with the factors that shaped it.
+           Drawn by script.js from the #household-vectors JSON below. -->
+      <figure class="hhv">
+        <div class="hhv-grid" data-hhv></div>
+        <figcaption class="hhv-caption">Same procedure, same plan. With You reads each household’s whole situation and decides, task by task, how much of the work to take on.</figcaption>
+      </figure>
+
+      <!-- ===== Household vector data: edit here =====
+           factors: the seven factors, in order. "short" is the name used in tags.
+           households: "vector" gives one state per factor, in the same order as factors.
+             "support" lists the tasks; each tag names a factor (exactly as in factors) and the text shown. -->
+      <script type="application/json" id="household-vectors">
+{
+  "factors": [
+    { "name": "Language at home", "short": "Language" },
+    { "name": "Familiarity with medical care", "short": "Familiarity" },
+    { "name": "Comfort with technology", "short": "Technology" },
+    { "name": "Hearing, vision, memory", "short": "Hearing, vision, memory" },
+    { "name": "Who’s home to help", "short": "Who’s home" },
+    { "name": "Getting to appointments", "short": "Getting there" },
+    { "name": "How today is going", "short": "Today" }
+  ],
+  "households": [
+    {
+      "label": "Household A",
+      "description": "Has a care partner at home, a car, and years of experience with this condition",
+      "vector": ["English", "years of experience", "comfortable", "no changes", "care partner, most of the day", "own car", "feeling okay"],
+      "support": [
+        { "task": "Daily medications", "does": "A quick nudge, then steps back",
+          "tags": [{ "factor": "Familiarity with medical care", "text": "Familiarity: years of experience" }] },
+        { "task": "Daily checks", "does": "Logged; flagged only if out of range",
+          "tags": [{ "factor": "Comfort with technology", "text": "Technology: comfortable" }] },
+        { "task": "Bile drain care", "does": "Their care partner learned how before discharge, so a short check-in is enough",
+          "tags": [{ "factor": "Who’s home to help", "text": "Who’s home: care partner, most of the day" }] },
+        { "task": "Lab visits", "does": "Nothing needed",
+          "tags": [{ "factor": "Getting to appointments", "text": "Getting there: own car" }] }
+      ]
+    },
+    {
+      "label": "Household B",
+      "description": "Spanish at home, a care partner who works hourly shifts, no car, first serious diagnosis",
+      "vector": ["Spanish", "first serious diagnosis", "not second nature", "no changes", "care partner between hourly shifts", "needs a ride", "worn out"],
+      "support": [
+        { "task": "Daily medications", "does": "Guided in Spanish with photos of each pill, until it’s routine",
+          "tags": [{ "factor": "Language at home", "text": "Language: Spanish" }, { "factor": "Familiarity with medical care", "text": "Familiarity: first serious diagnosis" }] },
+        { "task": "Daily checks", "does": "Reads numbers aloud with them; alerts the care partner if something’s off",
+          "tags": [{ "factor": "Comfort with technology", "text": "Technology: not second nature" }, { "factor": "Who’s home to help", "text": "Who’s home: between shifts" }] },
+        { "task": "Bile drain care", "does": "Step-by-step visual guides that reflect their community and culture, and the care team is brought in for hands-on teaching when needed",
+          "tags": [{ "factor": "Language at home", "text": "Language: Spanish" }, { "factor": "Familiarity with medical care", "text": "Familiarity: first serious diagnosis" }] },
+        { "task": "Lab visits", "does": "Proactively checks your ride and sends it to the right person to help with transportation",
+          "tags": [{ "factor": "Getting to appointments", "text": "Getting there: needs a ride" }] }
+      ]
+    }
+  ]
+}
+      </script>
       <p class="sv-close">Support starts higher and steps back as you settle in. You can always see and correct what With You knows about your situation, and it’s only ever used to give more support, never less care.</p>
     </section>
 
