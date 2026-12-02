@@ -344,3 +344,142 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
     }
   });
 });
+
+// Household fingerprint (home page): draws each household's seven-band strip and its
+// day of support from the #household-data JSON. Bands and markers show a tooltip on
+// hover, keyboard focus or tap; Escape or a tap elsewhere hides it.
+const fpFigure = document.querySelector(".fp");
+const fpData = document.getElementById("household-data");
+
+if (fpFigure && fpData) {
+  let data = null;
+  try { data = JSON.parse(fpData.textContent); } catch { data = null; }
+
+  if (data) {
+    const rows = fpFigure.querySelector("[data-fp-rows]");
+    const tip = fpFigure.querySelector(".fp-tip");
+    const levels = Object.fromEntries(data.levels.map((l) => [l.id, l]));
+    const DAY_START = 7;
+    const DAY_END = 21;
+    const icons = {
+      light: '<circle cx="12" cy="12" r="4.5" />',
+      steps: '<path d="M5 18h4.5v-4.5H14V9h4.5V5" />',
+      together: '<circle cx="9" cy="12" r="5" /><circle cx="15" cy="12" r="5" />',
+      person: '<circle cx="12" cy="8" r="3.2" /><path d="M5.5 19.5c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6" />',
+    };
+    const icon = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[id] || icons.light}</svg>`;
+    const el = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    };
+    const momentText = (m) => `${m.what}: ${(levels[m.level] || {}).name || ""}${m.detail ? `, ${m.detail}` : ""}`;
+
+    data.households.forEach((house, h) => {
+      const row = el("div", "fp-row");
+      row.append(el("p", "fp-label", house.label));
+
+      const strip = el("div", "fp-strip");
+      strip.setAttribute("role", "group");
+      strip.setAttribute("aria-label", `${house.label} situation: ` +
+        data.factors.map((f, i) => `${f.name}, ${(house.states[i] || {}).state || ""}`).join("; "));
+      data.factors.forEach((f, i) => {
+        const s = house.states[i] || {};
+        const band = el("button", `fp-band pat-${s.pattern || "dots"}`);
+        band.type = "button";
+        band.style.setProperty("--hue", f.color);
+        band.style.setProperty("--i", i);
+        band.dataset.tip = `${f.name}: ${s.state || ""}`;
+        band.setAttribute("aria-label", band.dataset.tip);
+        band.append(el("span", "fp-swatch"), el("span", "fp-state", s.state || ""));
+        strip.append(band);
+      });
+      row.append(strip);
+      row.append(el("span", "fp-arrow", "→"));
+      row.lastChild.setAttribute("aria-hidden", "true");
+
+      const day = el("div", "fp-day");
+      const track = el("div", "fp-track");
+      track.setAttribute("role", "group");
+      track.setAttribute("aria-label", `${house.label} support through the day: ` + house.moments.map(momentText).join("; "));
+      track.append(el("span", "fp-line"));
+      house.moments.forEach((m, i) => {
+        const pos = Math.min(1, Math.max(0, (m.time - DAY_START) / (DAY_END - DAY_START)));
+        const mark = el("button", `fp-mark fp-mark-${m.level}`);
+        mark.type = "button";
+        mark.style.left = `${(pos * 100).toFixed(2)}%`;
+        mark.style.setProperty("--i", i);
+        mark.dataset.tip = momentText(m);
+        mark.setAttribute("aria-label", mark.dataset.tip);
+        mark.innerHTML = icon(m.level);
+        track.append(mark);
+      });
+      day.append(track);
+      const times = el("div", "fp-times");
+      times.setAttribute("aria-hidden", "true");
+      ["Morning", "Midday", "Evening"].forEach((t) => times.append(el("span", "", t)));
+      day.append(times, el("p", "fp-note", house.note || ""));
+      row.append(day);
+      rows.append(row);
+    });
+
+    // shared legends
+    const factorList = fpFigure.querySelector("[data-fp-factors]");
+    data.factors.forEach((f) => {
+      const li = el("li");
+      const sw = el("span", "fp-key-swatch");
+      sw.style.setProperty("--hue", f.color);
+      sw.setAttribute("aria-hidden", "true");
+      li.append(sw, document.createTextNode(f.name));
+      factorList.append(li);
+    });
+    const levelList = fpFigure.querySelector("[data-fp-levels]");
+    data.levels.forEach((l) => {
+      const li = el("li");
+      const key = el("span", `fp-key-mark fp-mark-${l.id}`);
+      key.innerHTML = icon(l.id);
+      li.append(key, document.createTextNode(l.name));
+      levelList.append(li);
+    });
+
+    // tooltip
+    let pinned = null;
+    const showTip = (target) => {
+      tip.textContent = target.dataset.tip;
+      tip.hidden = false;
+      const box = fpFigure.getBoundingClientRect();
+      const r = target.getBoundingClientRect();
+      const w = tip.offsetWidth;
+      const left = Math.min(box.width - w - 4, Math.max(4, r.left - box.left + r.width / 2 - w / 2));
+      tip.style.left = `${left}px`;
+      tip.style.top = `${r.top - box.top - tip.offsetHeight - 8}px`;
+      target.setAttribute("aria-describedby", "fp-tip");
+    };
+    const hideTip = () => {
+      tip.hidden = true;
+      pinned = null;
+      fpFigure.querySelectorAll("[aria-describedby='fp-tip']").forEach((n) => n.removeAttribute("aria-describedby"));
+    };
+    fpFigure.addEventListener("pointerover", (e) => {
+      const t = e.target.closest("[data-tip]");
+      if (t && e.pointerType === "mouse") showTip(t);
+    });
+    fpFigure.addEventListener("pointerout", (e) => {
+      const t = e.target.closest("[data-tip]");
+      if (t && e.pointerType === "mouse" && !t.contains(e.relatedTarget) && pinned !== t) hideTip();
+    });
+    fpFigure.addEventListener("focusin", (e) => { const t = e.target.closest("[data-tip]"); if (t) showTip(t); });
+    fpFigure.addEventListener("focusout", (e) => { if (!fpFigure.contains(e.relatedTarget)) hideTip(); });
+    fpFigure.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-tip]");
+      if (!t) return;
+      if (pinned === t && !tip.hidden) return hideTip();
+      showTip(t);
+      pinned = t;
+    });
+    fpFigure.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
+    document.addEventListener("pointerdown", (e) => { if (!fpFigure.contains(e.target)) hideTip(); });
+    window.addEventListener("resize", hideTip);
+  }
+}
