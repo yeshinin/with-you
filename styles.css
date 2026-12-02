@@ -1235,6 +1235,15 @@ sup { font-size: 0.6em; color: var(--muted); margin-left: 1px; }
 .sv-sources li { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--ink-2); }
 .sv-sources svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--hub-blue); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .hh-title { margin: 56px 0 0; font-size: clamp(22px, 2.4vw, 28px); }
+.hh-people { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 0; }
+.hh-people div { padding: 14px 18px; border-radius: 16px; background: var(--bg-soft); }
+.hh-people dt { font-weight: 700; color: var(--ink); }
+.hh-people dd { margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.hh-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 17px; line-height: 1.45; }
+.hh-table th, .hh-table td { padding: 14px 16px 14px 0; text-align: left; vertical-align: top; border-top: 1px dotted var(--line); }
+.hh-table thead th { padding-bottom: 10px; border-top: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hh-table tbody th { width: 22%; font-weight: 700; color: var(--ink); }
+.hh-table td { width: 39%; color: var(--ink-2); }
 .sv-close { margin: 28px 0 0; max-width: 62ch; font-size: clamp(18px, 1.8vw, 21px); font-weight: 600; line-height: 1.45; color: var(--ink); }
 
 /* ---------- Founder on the home page ---------- */
@@ -1263,48 +1272,14 @@ sup { font-size: 0.6em; color: var(--muted); margin-left: 1px; }
   .balance { padding: 20px 14px 18px; }
   .ccm-line { margin-top: 40px; }
   .steps-section, .situation { padding-top: 72px; }
+  .hh-people { grid-template-columns: 1fr; }
+  /* the table becomes one card per task */
+  .hh-table, .hh-table tbody, .hh-table tr, .hh-table th, .hh-table td { display: block; width: auto !important; }
+  .hh-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hh-table tr { margin-bottom: 12px; padding: 18px 18px 14px; border-radius: var(--radius); background: var(--bg-soft); border: 1px dotted var(--line); }
+  .hh-table th, .hh-table td { padding: 0; border: 0; }
+  .hh-table tbody th { margin-bottom: 4px; font-size: 18px; }
+  .hh-table td { margin-top: 10px; font-size: 16px; }
+  .hh-table td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .hs-card { padding: 32px 22px; border-radius: 26px; }
-}
-
-/* ---------- Household vectors (home page) ---------- */
-.hhv { margin: 16px 0 0; }
-.hhv-grid { display: grid; gap: 14px; }
-.hhv-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px 28px; }
-.hhv-card { padding: 22px 22px 18px; border-radius: 22px; background: var(--bg-soft); border: 1px dotted var(--line); }
-.hhv-label { margin: 0; font-size: 19px; font-weight: 700; color: var(--ink); }
-.hhv-desc { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
-.hhv-k { margin: 14px 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
-
-/* the vector: a column of chips between two tall square brackets */
-.hhv-vector { position: relative; display: grid; gap: 4px; margin: 0; padding: 6px 18px; list-style: none; }
-.hhv-vector::before, .hhv-vector::after { content: ""; position: absolute; top: 0; bottom: 0; width: 9px; border: 2px solid var(--ink); }
-.hhv-vector::before { left: 0; border-right: 0; }
-.hhv-vector::after { right: 0; border-left: 0; }
-.hhv-chip { display: block; width: 100%; padding: 4px 10px; border: 1.5px solid transparent; border-radius: 8px; background: #fff; font: inherit; font-size: 14px; line-height: 1.35; text-align: left; color: var(--ink); cursor: pointer; transition: opacity 0.2s ease, background-color 0.2s ease; }
-.hhv-chip-name { color: var(--ink-2); }
-.hhv-chip.is-driver { border-color: var(--hub-blue); }
-
-.hhv-support { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
-.hhv-row { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 2px 12px; align-items: baseline; width: 100%; padding: 7px 12px 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; text-align: left; color: var(--ink); cursor: pointer; transition: opacity 0.2s ease, background-color 0.2s ease; }
-.hhv-task { font-size: 15px; }
-.hhv-does { font-size: 14.5px; line-height: 1.4; color: var(--ink-2); }
-.hhv-tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
-.hhv-tag { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hub-blue); font-size: 12.5px; line-height: 1.4; color: var(--hub-blue-deep); }
-
-.hhv-chip:focus-visible, .hhv-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.hhv-card.is-lighting .hhv-chip:not(.is-lit), .hhv-card.is-lighting .hhv-row:not(.is-lit) { opacity: 0.45; }
-.hhv-chip.is-lit, .hhv-row.is-lit { background: color-mix(in oklab, var(--hub-blue-soft), white 55%); }
-.hhv-row.is-lit { border-color: var(--hub-blue); }
-.hhv-caption { margin: 18px 0 0; max-width: 72ch; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--ink); }
-@media (prefers-reduced-motion: reduce) {
-  .hhv-chip, .hhv-row { transition: none; }
-}
-@media (max-width: 860px) {
-  .hhv-cols { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 600px) {
-  .hhv-row { grid-template-columns: minmax(0, 1fr); }
-  .hhv-tags { grid-column: 1; }
-  .hhv-card { padding: 18px 14px 14px; }
-  .hhv-vector { padding: 6px 14px; }
 }
