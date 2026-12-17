@@ -1239,11 +1239,7 @@ sup { font-size: 0.6em; color: var(--muted); margin-left: 1px; }
 .hh-people div { padding: 14px 18px; border-radius: 16px; background: var(--bg-soft); }
 .hh-people dt { font-weight: 700; color: var(--ink); }
 .hh-people dd { margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
-.hh-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 17px; line-height: 1.45; }
-.hh-table th, .hh-table td { padding: 14px 16px 14px 0; text-align: left; vertical-align: top; border-top: 1px dotted var(--line); }
-.hh-table thead th { padding-bottom: 10px; border-top: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.hh-table tbody th { width: 22%; font-weight: 700; color: var(--ink); }
-.hh-table td { width: 39%; color: var(--ink-2); }
+.hh-contrast { margin: 28px 0 0; max-width: 46ch; font-size: clamp(20px, 2.1vw, 25px); font-weight: 700; line-height: 1.4; color: var(--hub-blue); }
 .sv-close { margin: 28px 0 0; max-width: 62ch; font-size: clamp(18px, 1.8vw, 21px); font-weight: 600; line-height: 1.45; color: var(--ink); }
 
 /* ---------- Founder on the home page ---------- */
@@ -1273,14 +1269,6 @@ sup { font-size: 0.6em; color: var(--muted); margin-left: 1px; }
   .ccm-line { margin-top: 40px; }
   .steps-section, .situation { padding-top: 72px; }
   .hh-people { grid-template-columns: 1fr; }
-  /* the table becomes one card per task */
-  .hh-table, .hh-table tbody, .hh-table tr, .hh-table th, .hh-table td { display: block; width: auto !important; }
-  .hh-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .hh-table tr { margin-bottom: 12px; padding: 18px 18px 14px; border-radius: var(--radius); background: var(--bg-soft); border: 1px dotted var(--line); }
-  .hh-table th, .hh-table td { padding: 0; border: 0; }
-  .hh-table tbody th { margin-bottom: 4px; font-size: 18px; }
-  .hh-table td { margin-top: 10px; font-size: 16px; }
-  .hh-table td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .hs-card { padding: 32px 22px; border-radius: 26px; }
 }
 
