@@ -1210,6 +1210,8 @@ sup { font-size: 0.6em; color: var(--muted); margin-left: 1px; }
 .stats-eyebrow { margin-top: 64px; }
 .imbalance .stat-list { margin-top: 18px; }
 
+.hero .hero-update { margin-top: 14px; text-wrap: balance; font-weight: 600; color: var(--ink); }
+
 /* ---------- How it works: three steps ---------- */
 .steps-section { padding-top: 110px; padding-bottom: 30px; }
 .steps { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -1219,6 +1221,9 @@ sup { font-size: 0.6em; color: var(--muted); margin-left: 1px; }
 .step-num { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hub-blue); }
 .step h3 { margin: 8px 0; font-size: 22px; line-height: 1.2; }
 .step p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.feature-card { margin-top: 20px; padding: 26px 28px; border-radius: 26px; background: var(--bg-soft); border: 1px dotted var(--line); border-top: 4px solid var(--hub-blue); }
+.feature-card h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.2; }
+.feature-card p { margin: 0; max-width: 70ch; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
 
 /* ---------- Shaped by your whole situation ---------- */
 .situation { padding-top: 100px; padding-bottom: 40px; }
